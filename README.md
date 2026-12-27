@@ -1,62 +1,96 @@
-## Power BI Dashboard – Loan & Bank Customer Analysis
+# E-Commerce Customer Analysis Dashboard
 
-### Dashboard Overview
+## Project Overview
+This project focuses on analyzing e-commerce customer purchasing behavior, sales performance, product performance, and revenue using Python, SQL, and Power BI.
 
-Developed an interactive Power BI dashboard to analyze bank customers, loan applications, loan approvals, disbursement amounts, and credit risk.
+## Project Objectives
+- Analyze total sales and revenue.
+- Understand customer purchasing behavior.
+- Identify top-performing products and categories.
+- Analyze sales by city and payment method.
+- Build an interactive Power BI dashboard.
+- Identify repeat customers.
 
-### Dashboard Pages
 
-**Page 1 – Loan Overview**
+- Power BI
+- DAX
+
+## Project Structure
+text
+E-commerce-Customer-Analysis/
+├── powerbi/
+├── images/
+└── README.md
+
+## Dataset Description
+
+The project uses three main tables:
+
+### 1. Customers
+- customer_id
+- customer_name
+- gender
+- age
+- city
+- signup_date
+
+### 2. Products
+- product_id
+- product_name
+- category
+- price
+
+### 3. Orders
+- order_id
+- customer_id
+- product_id
+- order_date
+- quantity
+- amount
+- payment_method
+
+## SQL Analysis
+- Total revenue
+- Total orders
+- Customer-wise sales
+- Product-wise sales
+- Category-wise revenue
+- City-wise sales
+- Payment method analysis
+
+## Python Analysis
+- Data cleaning
+- Exploratory Data Analysis (EDA)
+- Customer analysis
+- Product analysis
+- Sales visualization
+
+## Power BI Dashboard
+The interactive dashboard includes:
+- Total Revenue
+- Total Orders
 - Total Customers
-- Total Loans
-- Total Loan Amount
-- Total Disbursed Amount
-- Approved vs Rejected Loans
-- Loan Amount by Loan Type
-- Monthly Loan Application Trends
+- Total Quantity
+- Monthly Revenue
+- Category-wise Revenue
+- City-wise Revenue
+- Customer Analysis
+- Product Performance
+- Payment Method Analysis
 
-**Page 2 – Customer Analysis**
-- Customer Distribution by Gender
-- Customer Distribution by City
-- Age Group Analysis
-- Employment Type Analysis
-- Annual Income Analysis
-- Credit Score Analysis
+## DAX Measures
+DAX measures are used to calculate total revenue, total orders, total customers, average order value, revenue per customer, and repeat customers.
 
-**Page 3 – Loan Risk Analysis**
-- Default Customers
-- Default Rate
-- Credit Score Distribution
-- Default by Loan Type
-- High-Risk Customer Analysis
-- Loan Amount vs Credit Score
-
-### DAX Measures Used
-
-- Total Customers
-- Total Loans
-- Total Loan Amount
-- Total Disbursed Amount
-- Approved Loans
-- Rejected Loans
-- Loan Approval Rate
-- Loan Rejection Rate
-- Default Customers
-- Default Rate
-- Average Credit Score
-- Average Annual Income
-
-### Power BI Features
-- Interactive slicers
-- KPI cards
-- Donut charts
-- Bar and column charts
-- Line charts
-- Scatter charts
+## Key Learning Outcomes
+- Practical SQL queries
+- Python data analysis
+- Data visualization
+- Power BI dashboard development
 - DAX calculations
+- Business data analysis
 
-### File
+## Author
+Vijay Sonpure
 
-
-### Tools Used
-Power BI Desktop, DAX, Excel and CSV.
+## Project Type
+Data Science / Data Analytics Mini Project
