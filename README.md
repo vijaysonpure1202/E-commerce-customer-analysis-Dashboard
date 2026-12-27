@@ -1,32 +1,19 @@
-# E-Commerce Customer Analysis Dashboard
+# E-Commerce Customer Analysis Dashboard – Power BI
 
 ## Project Overview
-This project focuses on analyzing e-commerce customer purchasing behavior, sales performance, product performance, and revenue using Python, SQL, and Power BI.
+This project focuses on analyzing E-commerce sales, customer purchasing behavior, product performance, and revenue using Microsoft Power BI.
 
-## Project Objectives
-- Analyze total sales and revenue.
-- Understand customer purchasing behavior.
-- Identify top-performing products and categories.
-- Analyze sales by city and payment method.
-- Build an interactive Power BI dashboard.
-- Identify repeat customers.
+An interactive dashboard is developed using three tables: Customers, Products, and Orders.
 
-
-- Power BI
-- DAX
-
-## Project Structure
-text
-E-commerce-Customer-Analysis/
-├── powerbi/
-├── images/
-└── README.md
+## Tools & Technologies
+- Microsoft Power BI Desktop
+- Power Query
+- DAX (Data Analysis Expressions)
+- CSV Dataset
 
 ## Dataset Description
 
-The project uses three main tables:
-
-### 1. Customers
+### 1. Customers Table
 - customer_id
 - customer_name
 - gender
@@ -34,13 +21,13 @@ The project uses three main tables:
 - city
 - signup_date
 
-### 2. Products
+### 2. Products Table
 - product_id
 - product_name
 - category
 - price
 
-### 3. Orders
+### 3. Orders Table
 - order_id
 - customer_id
 - product_id
@@ -49,24 +36,73 @@ The project uses three main tables:
 - amount
 - payment_method
 
-## SQL Analysis
-- Total revenue
-- Total orders
-- Customer-wise sales
-- Product-wise sales
-- Category-wise revenue
-- City-wise sales
-- Payment method analysis
+## Data Model and Relationships
 
-## Python Analysis
-- Data cleaning
-- Exploratory Data Analysis (EDA)
-- Customer analysis
-- Product analysis
-- Sales visualization
+The Power BI data model contains three tables:
 
-## Power BI Dashboard
-The interactive dashboard includes:
+- Customers (1) → Orders (*)
+- Products (1) → Orders (*)
+
+Relationships are created using:
+- customers[customer_id] = orders[customer_id]
+- products[product_id] = orders[product_id]
+
+Cross-filter direction: Single
+
+## Data Cleaning – Power Query
+- Imported three CSV files.
+- Checked and corrected column data types.
+- Converted date columns into Date format.
+- Checked missing and duplicate values.
+- Applied changes using Close & Apply.
+
+## DAX Measures
+
+### Basic Measures
+
+dax
+Total Revenue =
+SUM(orders[amount])
+
+Total Orders =
+DISTINCTCOUNT(orders[order_id])
+
+Total Customers =
+DISTINCTCOUNT(orders[customer_id])
+
+Total Quantity =
+SUM(orders[quantity])
+
+Total Products =
+DISTINCTCOUNT(products[product_id])
+
+
+### Additional Measures
+
+dax
+Average Order Value =
+DIVIDE([Total Revenue], [Total Orders], 0)
+
+Revenue Per Customer =
+DIVIDE([Total Revenue], [Total Customers], 0)
+
+Average Selling Price =
+DIVIDE([Total Revenue], [Total Quantity], 0)
+
+Repeat Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(orders[customer_id]),
+        CALCULATE(
+            DISTINCTCOUNT(orders[order_id])
+        ) > 1
+    )
+)
+
+
+## Dashboard Pages
+
+### Page 1 – Sales Overview
 - Total Revenue
 - Total Orders
 - Total Customers
@@ -74,23 +110,54 @@ The interactive dashboard includes:
 - Monthly Revenue
 - Category-wise Revenue
 - City-wise Revenue
-- Customer Analysis
-- Product Performance
 - Payment Method Analysis
 
-## DAX Measures
-DAX measures are used to calculate total revenue, total orders, total customers, average order value, revenue per customer, and repeat customers.
+### Page 2 – Customer Analysis
+- Customer-wise Revenue
+- Customers by City
+- Gender-wise Customer Analysis
+- Age-wise Customer Analysis
+- Repeat Customer Analysis
+
+### Page 3 – Product Analysis
+- Product-wise Revenue
+- Category-wise Revenue
+- Product Quantity Analysis
+- Average Selling Price
+
+## Interactive Filters (Slicers)
+- Order Date
+- City
+- Gender
+- Product Category
+- Payment Method
 
 ## Key Learning Outcomes
-- Practical SQL queries
-- Python data analysis
-- Data visualization
-- Power BI dashboard development
-- DAX calculations
-- Business data analysis
+- Connecting multiple CSV tables in Power BI.
+- Creating table relationships.
+- Data cleaning using Power Query.
+- Writing DAX measures.
+- Developing interactive dashboards.
+- Analyzing sales and customer performance.
+
+## Project Files
+
+text
+powerbi/
+├── Ecommerce_Customer_Dashboard.pbix
+└── README.md
+
+
+## Dashboard Screenshot
+
+Add your Power BI dashboard screenshot here after completing the report.
+
+Example:
+
+
 
 ## Author
 Vijay Sonpure
 
 ## Project Type
-Data Science / Data Analytics Mini Project
+Data Analytics Mini Project
